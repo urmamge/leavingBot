@@ -28,4 +28,7 @@ client.on(Events.GuildMemberRemove, async (member) => {
   await channel.send({ content: text, allowedMentions: { parse: [] } }).catch(console.error);
 });
 
+// Without this, a dropped connection can stop the bot.
+client.on(Events.Error, console.error);
+
 client.login(DISCORD_TOKEN);
